@@ -1,0 +1,20 @@
+- name: Install nginx
+  homebrew:
+    name: nginx
+    state: present
+  become: false
+  notify: restart nginx
+
+- name: Configure nginx to listen on correct port
+  lineinfile:
+    path: /opt/homebrew/etc/nginx/nginx.conf
+    regexp: '^listen '
+    line: "listen {{ nginx_port }};"
+  become: false
+  notify: restart nginx
+
+- name: Start nginx
+  command: brew services start nginx
+  become: false
+
+
